@@ -55,6 +55,12 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,54px);l
 .how i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--glow)}
 .stack{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
 .stack span{font-family:var(--mono);font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:#c9c3b6}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.25s}
+.tool:hover{border-color:var(--glow);transform:translateY(-3px)}
+.tool small{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--glow)}
+.tool b{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.02em;display:block;margin:8px 0 6px}
+.tool p{color:var(--muted);font-size:15px;line-height:1.55}
 .cases{border-top:1px solid var(--line)}
 .case{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:.25s;position:relative}
 .case:hover{padding-left:18px;background:linear-gradient(90deg,rgba(255,180,61,.07),transparent)}
@@ -101,8 +107,9 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
   <nav aria-label="Principal">
     <a href="#sobre" data-n="01">Sobre</a>
     <a href="#casos" data-n="02">Casos</a>
-    <a href="#experiencia" data-n="03">Experiência</a>
-    <a href="#contato" data-n="04">Contato</a>
+    <a href="#ferramentas" data-n="03">Ferramentas</a>
+    <a href="#experiencia" data-n="04">Experiência</a>
+    <a href="#contato" data-n="05">Contato</a>
   </nav>
   <div class="status"><span class="dot"></span>Aberto a novas vagas</div>
 </aside>
@@ -133,7 +140,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
       <div><i>C</i><b>Teste, depois opinião</b><p>Pesquisa exploratória, análise de concorrentes e teste de usabilidade guiam cada iteração.</p></div>
     </div>
     <div class="stack">
-      <span>Figma</span><span>Claude</span><span>ChatGPT</span><span>Google Flow</span><span>ElevenLabs</span><span>UX Writing</span><span>Pesquisa de UX</span><span>Design Systems</span><span>CRM e Lifecycle</span>
+      <span>UX Writing</span><span>Pesquisa de UX</span><span>Design Systems</span><span>CRM e Lifecycle</span>
     </div>
   </section>
 
@@ -165,8 +172,20 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
     <a class="more" href="https://www.behance.net/juniorlourenco24" target="_blank" rel="noopener">Ver perfil completo no Behance ↗</a>
   </section>
 
+  <section id="ferramentas">
+    <p class="label">03 · Ferramentas</p>
+    <h2>O que eu uso nos meus projetos</h2>
+    <div class="tools">
+      <div class="tool"><small>Design</small><b>Figma</b><p>Interfaces, protótipos em alta fidelidade e Design Systems.</p></div>
+      <div class="tool"><small>IA · texto</small><b>Claude</b><p>Pesquisa, ideação e documentação do processo.</p></div>
+      <div class="tool"><small>IA · texto</small><b>ChatGPT</b><p>Apoio em pesquisa, ideação e refinamento de ideias.</p></div>
+      <div class="tool"><small>IA · vídeo</small><b>Google Flow</b><p>Geração de vídeo com IA.</p></div>
+      <div class="tool"><small>IA · voz</small><b>ElevenLabs</b><p>Geração de voz com IA.</p></div>
+    </div>
+  </section>
+
   <section id="experiencia">
-    <p class="label">03 · Experiência</p>
+    <p class="label">04 · Experiência</p>
     <h2>Produto, comunicação e ciclo de vida</h2>
     <div>
       <div class="job">
@@ -211,7 +230,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
   </section>
 
   <section id="contato" class="contact">
-    <p class="label">04 · Contato</p>
+    <p class="label">05 · Contato</p>
     <h2>Vamos desenhar algo juntos?</h2>
     <p>Aberto a oportunidades de Product Designer UX/UI, em modelo híbrido ou remoto.</p>
     <div class="btns">
