@@ -10,7 +10,7 @@ Princípio: minimalismo e organização. Um padrão por tipo de conteúdo, repet
 
 ## Componentes
 - **Button** (primary, secondary, accent; sm 36px / md 44px).
-- **Project card**: thumbnail da capa 4:3, título + ano, tags, descrição, CTA "Ver no Behance". Mesmo padrão nos 4 projetos.
+- **Project card**: thumbnail da capa 3:2, título + ano, tags, descrição, CTA "Ver no Behance". Mesmo padrão nos 4 projetos.
 - **Row**: título · descrição · categoria; usado em Sobre, Ferramentas e Experiência.
 - **Section**: título 240px à esquerda, conteúdo à direita (empilha no mobile).
 
