@@ -92,9 +92,12 @@ svg.ar{width:14px;height:14px;flex:none;transition:transform .35s var(--ease)}
 .r-xp ul{list-style:none;display:grid;gap:var(--s1);margin-top:var(--s2);max-width:60ch}
 .r-xp li{padding-left:20px;position:relative}
 .r-xp li:before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--ink)}
+.r-cert{grid-template-columns:1fr 160px 64px}
+.r-cert h3{font-size:var(--t-lg);line-height:1.25}
+.r-cert .k:last-child{text-align:right}
 .r-xp .role{color:var(--muted);margin-top:4px}
 .r-xp.quiet{padding:var(--s3) 0}
-@media(max-width:760px){.r-pr,.r-tool,.r-xp{grid-template-columns:1fr;gap:var(--s1)}.r-tool .k{text-align:left}}
+@media(max-width:760px){.r-cert{grid-template-columns:1fr auto;gap:4px var(--s2)}.r-cert h3{grid-column:1/-1}.r-pr,.r-tool,.r-xp{grid-template-columns:1fr;gap:var(--s1)}.r-tool .k{text-align:left}}
 
 /* ───────── Hero ───────── */
 .hero{padding:136px var(--pad) 0;text-align:center}
@@ -251,7 +254,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:var(--s2);padding-to
       <div class="row r-xp rv"><span class="k">Set. 2026 — Dez. 2026</span><div><h3>Akross</h3><p class="role">Product Designer · Híbrido, São Paulo</p><ul><li>Interfaces e comunicação para soluções de Martech voltadas às PMEs da Claro.</li><li>Componentes visuais com foco em usabilidade e consistência.</li><li>UX Writing e copywriting para mensagens, microcopy e chamadas.</li></ul></div></div>
       <div class="row r-xp rv"><span class="k">Maio 2026 — Set. 2026</span><div><h3>Zeom</h3><p class="role">Freelance · CRM e lifecycle</p><ul><li>Comunicação do ciclo de vida do cliente de uma fintech multimoeda.</li><li>5 jornadas mapeadas: Onboarding, Exploração, Ongoing, Prevenção e Churn.</li><li>Roadmap priorizado por impacto e esforço, fluxos de usuário e UX Writing de push e e-mail.</li></ul></div></div>
       <div class="row r-xp quiet rv"><span class="k">Antes disso</span><p class="muted">Euroled Brasil · Luter LED · Grifado Comunicação Visual</p></div>
-      <div class="row r-xp quiet rv"><span class="k">Formação</span><p class="muted">EBAC — Digital Product Designer · Google — UX/UI · FGV</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="certificacoes">
+  <div class="sec-grid">
+    <h2>Certificações</h2>
+    <div class="rows">
+      <div class="row r-cert rv"><h3>Design de Produtos Digitais</h3><span class="k">EBAC</span><span class="k">2026</span></div>
+      <div class="row r-cert rv"><h3>Team Essentials for Designing AI Solutions</h3><span class="k">IBM</span><span class="k">2026</span></div>
+      <div class="row r-cert rv"><h3>Criação de Novos Produtos</h3><span class="k">FGV</span><span class="k">2025</span></div>
+      <div class="row r-cert rv"><h3>Figma para UX/UI Design</h3><span class="k">Udemy</span><span class="k">2025</span></div>
+      <div class="row r-cert rv"><h3>Figma e Portfólio</h3><span class="k">Udemy</span><span class="k">2025</span></div>
     </div>
   </div>
 </section>
