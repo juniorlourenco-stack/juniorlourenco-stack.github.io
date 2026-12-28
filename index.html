@@ -61,15 +61,32 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,54px);l
 .tool small{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--glow)}
 .tool b{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.02em;display:block;margin:8px 0 6px}
 .tool p{color:var(--muted);font-size:15px;line-height:1.55}
-.cases{border-top:1px solid var(--line)}
-.case{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:.25s;position:relative}
-.case:hover{padding-left:18px;background:linear-gradient(90deg,rgba(255,180,61,.07),transparent)}
-.case .n{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.case h3{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.025em;line-height:1.1;margin-bottom:6px}
-.case p{color:var(--muted);font-size:15.5px;max-width:560px}
-.case small{display:block;font-family:var(--mono);font-size:12px;color:#6d675b;margin-top:10px}
-.case .go{font-family:var(--mono);font-size:22px;color:var(--glow);transition:.25s;opacity:.5}
-.case:hover .go{transform:translate(4px,-4px);opacity:1}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{display:flex;flex-direction:column;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:26px;text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(255,180,61,.55);box-shadow:0 22px 50px -22px rgba(255,180,61,.28);outline:0}
+.shot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#2a2924,#171714)}
+.shot .bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(26px) saturate(1.35) brightness(.62);z-index:-1}
+.win{position:absolute;left:9%;right:9%;top:8%;border-radius:12px;overflow:hidden;background:#0c0c0b;border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 50px -18px rgba(0,0,0,.75);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.win .bar{display:flex;gap:5px;align-items:center;height:22px;padding:0 10px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.08)}
+.win .bar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28)}
+.win .bar em{margin-left:8px;font:normal 10px/1 var(--mono);color:rgba(255,255,255,.4)}
+.win img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .win{transform:translateY(-5px)}
+.card:hover .win img{transform:scale(1.045)}
+.tab{position:absolute;left:0;bottom:0;z-index:2;background:var(--panel);padding:9px 20px 0 12px;border-top-right-radius:16px;font:800 26px/1.1 var(--display);letter-spacing:-.02em}
+.tab span{font:400 12px var(--mono);color:var(--muted);margin-left:6px;letter-spacing:0}
+.tab::after{content:"";position:absolute;left:100%;bottom:0;width:16px;height:16px;background:radial-gradient(circle at 100% 0,transparent 16px,var(--panel) 16.5px)}
+.pill{position:absolute;top:14px;right:14px;z-index:2;font:500 12px var(--mono);background:var(--glow);color:#111;padding:7px 13px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:.3s}
+.card:hover .pill,.card:focus-visible .pill{opacity:1;transform:none}
+.body{padding:18px 14px 12px;display:flex;flex-direction:column;flex:1}
+.body .meta{display:flex;justify-content:space-between;gap:12px;font:400 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--glow)}
+.body .meta i{font-style:normal;color:var(--muted)}
+.body h3{font:600 30px/1.1 var(--display);letter-spacing:-.025em;margin:10px 0 8px}
+.body p{color:var(--muted);font-size:15px;line-height:1.55;margin-bottom:18px}
+.body p b{color:var(--ink);font-weight:500}
+.body .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:400 12.5px var(--mono);color:var(--muted)}
+.body .go{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;color:var(--glow);transition:.3s}
+.card:hover .go{background:var(--glow);color:#111;border-color:var(--glow);transform:rotate(0)}
 .more{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
 .more:hover{color:var(--glow)}
 .job{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line)}
@@ -94,7 +111,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
   aside nav,.status{display:none}
   main{padding:0 22px}.how{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:8px}
   .hero{min-height:auto;padding-top:56px}section{padding-top:72px}
-  .case{grid-template-columns:36px 1fr auto}
+  .work{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -147,26 +164,62 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);padding:22px 0 
   <section id="casos">
     <p class="label">02 · Casos</p>
     <h2>Projetos no Behance</h2>
-    <div class="cases">
-      <a class="case" href="https://www.behance.net/gallery/253953993/GoBuddy-UXUI-Design-Plataforma-de-Emprego-2026" target="_blank" rel="noopener">
-        <span class="n">01</span>
-        <div><h3>GoBuddy</h3><p>Plataforma que conecta candidatos a oportunidades profissionais, com pesquisa exploratória, análise de concorrentes e processo iterativo.</p><small>2026 · UX/UI · Pesquisa</small></div>
-        <span class="go">↗</span>
+    <div class="work">
+      <a class="card" href="https://www.behance.net/gallery/253953993/GoBuddy-UXUI-Design-Plataforma-de-Emprego-2026" target="_blank" rel="noopener" aria-label="GoBuddy: ver case no Behance">
+        <div class="shot">
+          <img class="bg" src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ac2d8a253953993.6a760e159a355.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><em>behance.net</em></div><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ac2d8a253953993.6a760e159a355.png" alt="Prévia do projeto GoBuddy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.win').style.display='none'"></div>
+          <span class="pill">Ver no Behance ↗</span>
+          <div class="tab">01<span>/ 04</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UX/UI · Pesquisa</span><i>2026</i></div>
+          <h3>GoBuddy</h3>
+          <p>Plataforma que conecta candidatos a oportunidades profissionais, com <b>pesquisa exploratória</b>, análise de concorrentes e <b>processo iterativo</b>.</p>
+          <div class="foot"><span>Ver case no Behance</span><span class="go">↗</span></div>
+        </div>
       </a>
-      <a class="case" href="https://www.behance.net/gallery/251608271/ELLA-UXUI-Design-e-commerce-Homepage-2026" target="_blank" rel="noopener">
-        <span class="n">02</span>
-        <div><h3>ELLA</h3><p>Homepage de e-commerce de moda feminina, focada na descoberta de produtos e na identidade da marca em vários dispositivos.</p><small>2026 · UX/UI · E-commerce</small></div>
-        <span class="go">↗</span>
+      <a class="card" href="https://www.behance.net/gallery/251608271/ELLA-UXUI-Design-e-commerce-Homepage-2026" target="_blank" rel="noopener" aria-label="ELLA: ver case no Behance">
+        <div class="shot">
+          <img class="bg" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/0a7f80251608271.Y3JvcCwxNjAwLDEyNTEsMCww.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><em>behance.net</em></div><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/0a7f80251608271.Y3JvcCwxNjAwLDEyNTEsMCww.png" alt="Prévia do projeto ELLA" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.win').style.display='none'"></div>
+          <span class="pill">Ver no Behance ↗</span>
+          <div class="tab">02<span>/ 04</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UX/UI · E-commerce</span><i>2026</i></div>
+          <h3>ELLA</h3>
+          <p>Homepage de e-commerce de moda feminina, focada na <b>descoberta de produtos</b> e na <b>identidade da marca</b> em vários dispositivos.</p>
+          <div class="foot"><span>Ver case no Behance</span><span class="go">↗</span></div>
+        </div>
       </a>
-      <a class="case" href="https://www.behance.net/gallery/244182869/aura-UXUI-Design-Wellness-App-2026" target="_blank" rel="noopener">
-        <span class="n">03</span>
-        <div><h3>Aura</h3><p>Conceito de app de bem-estar para encontrar e agendar profissionais de terapias holísticas.</p><small>2026 · UX/UI · App mobile</small></div>
-        <span class="go">↗</span>
+      <a class="card" href="https://www.behance.net/gallery/244182869/aura-UXUI-Design-Wellness-App-2026" target="_blank" rel="noopener" aria-label="Aura: ver case no Behance">
+        <div class="shot">
+          <img class="bg" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/495f2d244182869.Y3JvcCwxMDI0LDgwMCwwLDA.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><em>behance.net</em></div><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/495f2d244182869.Y3JvcCwxMDI0LDgwMCwwLDA.jpg" alt="Prévia do projeto Aura" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.win').style.display='none'"></div>
+          <span class="pill">Ver no Behance ↗</span>
+          <div class="tab">03<span>/ 04</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UX/UI · App mobile</span><i>2026</i></div>
+          <h3>Aura</h3>
+          <p>Conceito de app de bem-estar para <b>encontrar e agendar</b> profissionais de terapias holísticas.</p>
+          <div class="foot"><span>Ver case no Behance</span><span class="go">↗</span></div>
+        </div>
       </a>
-      <a class="case" href="https://www.behance.net/gallery/241124521/Maestri-UIUX-Mobile-Landing-Page-2025" target="_blank" rel="noopener">
-        <span class="n">04</span>
-        <div><h3>Maestri</h3><p>Landing page mobile first para uma masterclass, com a conversão como métrica central.</p><small>2025 · UI/UX · Landing page</small></div>
-        <span class="go">↗</span>
+      <a class="card" href="https://www.behance.net/gallery/241124521/Maestri-UIUX-Mobile-Landing-Page-2025" target="_blank" rel="noopener" aria-label="Maestri: ver case no Behance">
+        <div class="shot">
+          <img class="bg" src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/8f66fd241124521.694ef5d7e6d5b.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><em>behance.net</em></div><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/8f66fd241124521.694ef5d7e6d5b.jpg" alt="Prévia do projeto Maestri" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.win').style.display='none'"></div>
+          <span class="pill">Ver no Behance ↗</span>
+          <div class="tab">04<span>/ 04</span></div>
+        </div>
+        <div class="body">
+          <div class="meta"><span>UI/UX · Landing page</span><i>2025</i></div>
+          <h3>Maestri</h3>
+          <p>Landing page <b>mobile first</b> para uma masterclass, com a <b>conversão</b> como métrica central.</p>
+          <div class="foot"><span>Ver case no Behance</span><span class="go">↗</span></div>
+        </div>
       </a>
     </div>
     <a class="more" href="https://www.behance.net/juniorlourenco24" target="_blank" rel="noopener">Ver perfil completo no Behance ↗</a>
